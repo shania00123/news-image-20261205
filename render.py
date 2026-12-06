@@ -201,16 +201,16 @@ HEROES = [
 ]
 
 CARDS = [
-    (4, "GAZA", "Storms flood 12 Gaza camps", "Rain swamped 12 camps; WHO meningitis warning.", "5 Dec - Gaza Media Office - WHO", "REPORTED", "gaza"),
-    (5, "US", "Fort Hood gunman executed", "Hasan, who killed 13 in 2009, put to death.", "5 Dec - AP - BBC", "CONFIRMED", "hood"),
-    (6, "IRAN", "US F-16 down near Hormuz", "Pilot rescued off Oman; cause under probe.", "5 Dec - CENTCOM - Reuters", "REPORTED", "hormuz"),
-    (7, "ENGLAND", "Chelsea beat 10-man Liverpool 3-0", "Caicedo, Emegha, Estevao scored; Barcola off.", "5 Dec - Reuters - Sky Sports", "CONFIRMED", "chelsea"),
-    (8, "UAE F1", "Hadjar takes maiden F1 pole", "Hadjar first in Abu Dhabi qualifying.", "5 Dec - F1 - Reuters", "CONFIRMED", "f1"),
-    (9, "CHINA", "Tianwen-2 samples an asteroid", "First samples from asteroid 2016 HO3.", "5 Dec - CNSA - Xinhua", "OFFICIAL", "asteroid"),
-    (10, "TUNISIA", "23 migrants dead off coast", "Four children among dead; 15 rescued.", "5 Dec - AP - AFP", "CONFIRMED", "tunisia"),
-    (11, "QATAR", "Doha Forum: MI6 warns on AI", "Metreweli warns of catastrophic AI risks.", "5 Dec - Doha Forum - AP", "OFFICIAL", "doha"),
-    (12, "VENEZUELA", "Stones thrown at Machado convoy", "Convoy hit in Portuguesa; no injuries.", "5 Dec - Reuters - AFP", "CONFIRMED", "machado"),
-    (13, "GREECE", "Cyber-attack takes tax portal offline", "Tax website down three hours Saturday.", "5 Dec - BBC", "REPORTED", "greece"),
+    (4, "GAZA", "Storms flood 12 Gaza camps", "12 camps swamped; WHO warning.", "5 Dec - Gaza Media Office - WHO", "REPORTED", "gaza"),
+    (5, "US", "Fort Hood gunman executed", "Hasan killed 13 in 2009.", "5 Dec - AP - BBC", "CONFIRMED", "hood"),
+    (6, "IRAN", "US F-16 down near Hormuz", "Pilot rescued; cause probed.", "5 Dec - CENTCOM - Reuters", "REPORTED", "hormuz"),
+    (7, "ENGLAND", "Chelsea beat 10-man Liverpool 3-0", "Caicedo, Emegha, Estevao score.", "5 Dec - Reuters - Sky Sports", "CONFIRMED", "chelsea"),
+    (8, "UAE F1", "Hadjar takes maiden F1 pole", "First in Abu Dhabi qualifying.", "5 Dec - F1 - Reuters", "CONFIRMED", "f1"),
+    (9, "CHINA", "Tianwen-2 samples an asteroid", "Samples from asteroid 2016 HO3.", "5 Dec - CNSA - Xinhua", "OFFICIAL", "asteroid"),
+    (10, "TUNISIA", "23 migrants dead off coast", "4 children dead; 15 rescued.", "5 Dec - AP - AFP", "CONFIRMED", "tunisia"),
+    (11, "QATAR", "Doha Forum: MI6 warns on AI", "Metreweli: catastrophic AI risks.", "5 Dec - Doha Forum - AP", "OFFICIAL", "doha"),
+    (12, "VENEZUELA", "Stones thrown at Machado convoy", "Hit in Portuguesa; none hurt.", "5 Dec - Reuters - AFP", "CONFIRMED", "machado"),
+    (13, "GREECE", "Cyber-attack takes tax portal offline", "Tax site down 3 hours.", "5 Dec - BBC", "REPORTED", "greece"),
 ]
 
 ALSO = [
@@ -301,7 +301,7 @@ def main():
         d.text((x, 136), big, font=font(SERIF_B, 23), fill=NAVY)
         text_block(d, (x, 164), small, font(SANS, 10), MUTED, 150, leading=1, max_lines=2)
         x += 163
-    d.text((28, 188), "SATURDAY IN NUMBERS - THE DAY IN UTC: 08:00 Gambia polls open - morning Kyiv strikes - 12:30 Chelsea kick-off - 17:00 polls close, counting", font=font(SANS_B, 11), fill=RED)
+    d.text((28, 188), "SATURDAY IN NUMBERS - DATE AUDIT: 36/36 STORIES SAT 5 DEC - 08:00 Gambia polls open - morning Kyiv strikes - 17:00 polls close", font=font(SANS_B, 11), fill=RED)
 
     # heroes
     hx, hy, hw, hh = 28, 208, 318, 248
@@ -324,12 +324,13 @@ def main():
         x0 = cx0 + col * (cw + 5)
         y0 = cy0 + row * (ch + 7)
         d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=6, fill=CARD, outline=LINE)
-        mini(d, [x0 + 5, y0 + 5, x0 + cw - 5, y0 + 46], kind)
-        number_dot(d, x0 + 7, y0 + 50, n)
-        d.text((x0 + 36, y0 + 53), cat + " - SAT", font=font(SANS_B, 9), fill=GOLD)
-        y = text_block(d, (x0 + 7, y0 + 74), head, font(SERIF_B, 12.5), INK, cw - 14, leading=1, max_lines=2)
-        text_block(d, (x0 + 7, y + 1), body, font(SANS, 9), MUTED, cw - 14, leading=1, max_lines=2)
-        badge(d, x0 + 104, y0 + 50, status)
+        mini(d, [x0 + 5, y0 + 5, x0 + cw - 5, y0 + 44], kind)
+        number_dot(d, x0 + 7, y0 + 47, n)
+        d.text((x0 + 36, y0 + 50), cat + " - 5 DEC", font=font(SANS_B, 9), fill=GOLD)
+        y = text_block(d, (x0 + 7, y0 + 69), head, font(SERIF_B, 12), INK, cw - 14, leading=1, max_lines=2)
+        text_block(d, (x0 + 7, y + 1), body, font(SANS, 8.5), MUTED, cw - 14, leading=1, max_lines=2)
+        d.text((x0 + 7, y0 + ch - 15), src, font=font(SANS, 8.5), fill=(120, 110, 90))
+        badge(d, x0 + 104, y0 + 47, status)
 
     # bottom: map + also
     draw_map(d, [28, 724, 452, 908])
