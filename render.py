@@ -87,6 +87,11 @@ def scene_ukraine(draw, box):
     for i, h in enumerate([34, 48, 28, 52, 40, 30]):
         bx = x0 + 14 + i * 34
         draw.rectangle([bx, y1 - h, bx + 24, y1 - 8], fill=(58, 70, 102))
+        for wy in range(y1 - h + 6, y1 - 14, 10):
+            draw.rectangle([bx + 5, wy, bx + 10, wy + 5], fill=(255, 220, 130))
+            draw.rectangle([bx + 14, wy, bx + 19, wy + 5], fill=(180, 200, 230))
+    draw.line([x0 + 20, y0 + 8, x0 + 74, y0 + 30], fill=(255, 170, 60), width=3)
+    draw.line([x0 + 120, y0 + 6, x0 + 168, y0 + 28], fill=(255, 170, 60), width=3)
     draw.polygon([(x0 + 70, y0 + 18), (x0 + 96, y0 + 30), (x0 + 78, y0 + 38)], fill=(255, 150, 40))
     draw.ellipse([x0 + 60, y0 + 24, x0 + 96, y0 + 52], fill=(255, 110, 30))
     draw.ellipse([x0 + 150, y0 + 12, x0 + 190, y0 + 44], fill=(120, 130, 155))
@@ -107,6 +112,9 @@ def scene_mine(draw, box):
     draw.line([cx + 26, y1 - 12, cx, y0 + 16], fill=(60, 50, 40), width=4)
     draw.line([cx - 18, y0 + 38, cx + 18, y0 + 38], fill=(60, 50, 40), width=3)
     draw.rectangle([x0 + 236, y1 - 30, x0 + 272, y1 - 12], fill=(90, 80, 70))
+    draw.ellipse([x0 + 244, y1 - 14, x0 + 254, y1 - 5], fill=(30, 30, 30))
+    draw.ellipse([x0 + 260, y1 - 14, x0 + 270, y1 - 5], fill=(30, 30, 30))
+    draw.ellipse([x0 + 16, y0 + 8, x0 + 36, y0 + 28], fill=(255, 200, 70))
     tag(draw, box, "SIEGE ENDS")
 
 
@@ -215,7 +223,7 @@ CARDS = [
 
 ALSO = [
     ("14", "SAUDI", "Houthi missile hits pier", "AP"),
-    ("15", "IRAN", "Iran: 5 tankers exploded?", "IRGC"),
+    ("15", "IRAN", "Iran: 5 tankers exploded? CLAIM", "IRGC"),
     ("16", "NAURU", "HIV tests for Fiji transit", "ABC"),
     ("17", "US", "Bolton: 6 months prison", "AP"),
     ("18", "US", "Waltz named press spokesman", "AP"),
