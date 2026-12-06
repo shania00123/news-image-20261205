@@ -115,11 +115,11 @@ def scene_gambia(draw, box):
     draw.rectangle(box, fill=(238, 244, 238))
     # marble drums
     for i, c in enumerate([(200, 40, 40), (40, 90, 180), (40, 150, 80)]):
-        cx = x0 + 52 + i * 78
+        cx = x0 + 44 + i * 66
         draw.rectangle([cx - 24, y0 + 22, cx + 24, y1 - 12], fill=c)
         draw.ellipse([cx - 6, y0 + 10, cx + 6, y0 + 22], fill=(240, 200, 60))
-    draw.text((x0 + 232, y0 + 24), "1.14m", font=font(SERIF_B, 22), fill=NAVY)
-    draw.text((x0 + 232, y0 + 50), "voters", font=font(SANS_B, 11), fill=MUTED)
+    draw.text((x0 + 216, y0 + 30), "1.14m", font=font(SERIF_B, 20), fill=NAVY)
+    draw.text((x0 + 216, y0 + 54), "voters", font=font(SANS_B, 11), fill=MUTED)
     tag(draw, box, "COUNTING")
 
 
@@ -160,7 +160,7 @@ def mini(draw, box, kind):
         draw.ellipse([x0 + 70, y0 + 10, x0 + 130, y0 + 52], fill=(150, 140, 130))
         draw.rectangle([x0 + 20, y0 + 22, x0 + 58, y0 + 32], fill=(200, 200, 210))
         draw.line([x0 + 58, y0 + 27, x0 + 84, y0 + 30], fill=(255, 200, 80), width=3)
-        draw.text((x0 + 136, y0 + 14), "2016 HO3", font=font(SANS_B, 12), fill=(255, 255, 255))
+        draw.text((x0 + 128, y0 + 14), "HO3", font=font(SANS_B, 12), fill=(255, 255, 255))
     elif kind == "tunisia":
         draw.rectangle(box, fill=(200, 222, 238))
         draw.rectangle([x0, y1 - 18, x1, y1], fill=(40, 100, 160))
@@ -202,7 +202,7 @@ HEROES = [
 
 CARDS = [
     (4, "GAZA", "Storms flood 12 Gaza camps", "Rain swamped 12 camps; WHO meningitis warning.", "5 Dec - Gaza Media Office - WHO", "REPORTED", "gaza"),
-    (5, "US JUSTICE", "Fort Hood gunman executed", "Hasan, who killed 13 in 2009, put to death.", "5 Dec - AP - BBC", "CONFIRMED", "hood"),
+    (5, "US", "Fort Hood gunman executed", "Hasan, who killed 13 in 2009, put to death.", "5 Dec - AP - BBC", "CONFIRMED", "hood"),
     (6, "IRAN", "US F-16 down near Hormuz", "Pilot rescued off Oman; cause under probe.", "5 Dec - CENTCOM - Reuters", "REPORTED", "hormuz"),
     (7, "ENGLAND", "Chelsea beat 10-man Liverpool 3-0", "Caicedo, Emegha, Estevao scored; Barcola off.", "5 Dec - Reuters - Sky Sports", "CONFIRMED", "chelsea"),
     (8, "UAE F1", "Hadjar takes maiden F1 pole", "Hadjar first in Abu Dhabi qualifying.", "5 Dec - F1 - Reuters", "CONFIRMED", "f1"),
@@ -214,29 +214,29 @@ CARDS = [
 ]
 
 ALSO = [
-    ("14", "SAUDI", "Houthi missile hits port pier"),
-    ("15", "IRAN", "Iran: 5 tankers exploded?"),
-    ("16", "NAURU", "HIV tests for Fiji transit"),
-    ("17", "US", "Bolton sentenced to 6 months"),
-    ("18", "US", "Waltz named press spokesman"),
-    ("19", "US TECH", "Nvidia chief: 250 don't knows"),
-    ("20", "N. ZEALAND", "Recount confirms Labour win"),
-    ("21", "BELGIUM", "Coalition budget talks Monday"),
-    ("22", "GERMANY", "AfD bids for first state premier"),
-    ("23", "ESTONIA", "Gulf of Finland warning"),
-    ("24", "UKRAINE", "42 held in sabotage probe"),
-    ("25", "US", "Trump $1.5tn defence push"),
-    ("26", "US", "ICE shooting in Texas under probe"),
-    ("27", "CANADA", "Carney Charlemagne Prize"),
-    ("28", "BRAZIL", "Bolsonaro sentence law review"),
-    ("29", "ARGENTINA", "Falklands oil sanctions plan"),
-    ("30", "S. CHINA SEA", "China admits water cannon use"),
-    ("31", "NIGERIA", "Deadly attacks in Plateau State"),
-    ("32", "SUDAN", "Community kitchens feed zones"),
-    ("33", "WORLD BANK", "$100bn aim for poorest"),
-    ("34", "IRAN", "Rial slide fuels criticism"),
-    ("35", "JAPAN", "Jets scramble near Senkaku"),
-    ("36", "EUROPE", "Smuggling network: 11 arrests"),
+    ("14", "SAUDI", "Houthi missile hits pier", "AP"),
+    ("15", "IRAN", "Iran: 5 tankers exploded?", "IRGC"),
+    ("16", "NAURU", "HIV tests for Fiji transit", "ABC"),
+    ("17", "US", "Bolton: 6 months prison", "AP"),
+    ("18", "US", "Waltz named press spokesman", "AP"),
+    ("19", "US TECH", "Nvidia: 250 don't knows", "AFP"),
+    ("20", "N. ZEALAND", "Recount confirms Labour win", "Reuters"),
+    ("21", "ITALY", "Pro-Palestine Rome march", "Al Jazeera"),
+    ("22", "GERMANY", "AfD bids for state premier", "Reuters"),
+    ("23", "ESTONIA", "Gulf of Finland warning", "ERR"),
+    ("24", "UKRAINE", "42 held in sabotage probe", "Reuters"),
+    ("25", "US", "Trump $1.5tn defence push", "AP"),
+    ("26", "US", "ICE shooting under probe", "Le Monde"),
+    ("27", "CANADA", "Carney Charlemagne Prize", "BBC"),
+    ("28", "BRAZIL", "Bolsonaro law review", "Al Jazeera"),
+    ("29", "ARGENTINA", "Falklands oil sanctions", "Reuters"),
+    ("30", "S. CHINA SEA", "China admits water cannon", "AP"),
+    ("31", "NIGERIA", "Deadly Plateau attacks", "Reuters"),
+    ("32", "SUDAN", "Kitchens feed war zones", "AP"),
+    ("33", "WORLD BANK", "$100bn aim for poorest", "Reuters"),
+    ("34", "IRAN", "Rial slide fuels criticism", "Reuters"),
+    ("35", "JAPAN", "Jets scramble near Senkaku", "Japan Times"),
+    ("36", "EUROPE", "Smuggling ring: 11 held", "Le Monde"),
 ]
 
 PINS = {1: (0.55, 0.26), 2: (0.64, 0.36), 3: (0.44, 0.44), 4: (0.57, 0.34),
@@ -254,15 +254,22 @@ def draw_map(draw, box):
         return [(x0 + px * (x1 - x0), y0 + 24 + py * (y1 - y0 - 28)) for px, py in pts]
 
     continents = [
-        [(0.05, 0.26), (0.14, 0.16), (0.27, 0.18), (0.30, 0.32), (0.23, 0.44), (0.15, 0.45), (0.09, 0.38)],
-        [(0.23, 0.52), (0.32, 0.54), (0.34, 0.69), (0.29, 0.86), (0.24, 0.70)],
-        [(0.43, 0.22), (0.50, 0.16), (0.58, 0.21), (0.56, 0.34), (0.47, 0.35)],
-        [(0.45, 0.41), (0.56, 0.41), (0.60, 0.56), (0.53, 0.75), (0.47, 0.62)],
-        [(0.57, 0.19), (0.74, 0.14), (0.89, 0.23), (0.87, 0.40), (0.74, 0.50), (0.65, 0.43), (0.59, 0.33)],
-        [(0.78, 0.62), (0.91, 0.62), (0.93, 0.75), (0.80, 0.79)],
+        [(0.04, 0.30), (0.08, 0.20), (0.16, 0.14), (0.26, 0.16), (0.31, 0.24), (0.29, 0.34), (0.24, 0.42), (0.19, 0.40), (0.16, 0.47), (0.11, 0.44), (0.07, 0.38)],
+        [(0.22, 0.52), (0.28, 0.50), (0.34, 0.56), (0.33, 0.68), (0.29, 0.84), (0.26, 0.72), (0.22, 0.62)],
+        [(0.42, 0.26), (0.46, 0.17), (0.52, 0.15), (0.57, 0.20), (0.58, 0.28), (0.54, 0.34), (0.49, 0.33), (0.45, 0.36), (0.42, 0.32)],
+        [(0.44, 0.42), (0.52, 0.40), (0.59, 0.46), (0.60, 0.58), (0.54, 0.75), (0.49, 0.66), (0.45, 0.54)],
+        [(0.58, 0.24), (0.64, 0.15), (0.76, 0.13), (0.88, 0.19), (0.90, 0.30), (0.85, 0.40), (0.79, 0.44), (0.74, 0.52), (0.70, 0.44), (0.64, 0.42), (0.59, 0.34)],
+        [(0.79, 0.63), (0.86, 0.60), (0.92, 0.65), (0.91, 0.75), (0.84, 0.79), (0.79, 0.72)],
     ]
     for pts in continents:
-        draw.polygon(poly(pts), fill=(198, 212, 198), outline=(150, 170, 150))
+        draw.polygon(poly(pts), fill=(198, 212, 198), outline=(140, 165, 140))
+    labels = [("N AMERICA", 0.17, 0.28), ("S AMERICA", 0.27, 0.60), ("EUROPE", 0.50, 0.24),
+              ("AFRICA", 0.51, 0.56), ("ASIA", 0.74, 0.26), ("OCEANIA", 0.85, 0.68)]
+    for name, px, py in labels:
+        fnt = font(SANS_B, 8)
+        cx = x0 + px * (x1 - x0)
+        cy = y0 + 24 + py * (y1 - y0 - 28)
+        draw.text((cx - draw.textlength(name, font=fnt) / 2, cy), name, font=fnt, fill=(90, 110, 90))
     for n, (px, py) in PINS.items():
         cx = x0 + px * (x1 - x0)
         cy = y0 + 24 + py * (y1 - y0 - 28)
@@ -311,7 +318,7 @@ def main():
         badge(d, x0 + hw - 96, hy + hh - 22, status)
 
     # cards 4-13, 5 x 2
-    cx0, cy0, cw, ch = 28, 464, 190, 122
+    cx0, cy0, cw, ch = 28, 464, 190, 124
     for i, (n, cat, head, body, src, status, kind) in enumerate(CARDS):
         col, row = i % 5, i // 5
         x0 = cx0 + col * (cw + 5)
@@ -322,24 +329,26 @@ def main():
         d.text((x0 + 36, y0 + 53), cat + " - SAT", font=font(SANS_B, 9), fill=GOLD)
         y = text_block(d, (x0 + 7, y0 + 74), head, font(SERIF_B, 12.5), INK, cw - 14, leading=1, max_lines=2)
         text_block(d, (x0 + 7, y + 1), body, font(SANS, 9), MUTED, cw - 14, leading=1, max_lines=2)
-        badge(d, x0 + cw - 82, y0 + 50, status)
+        badge(d, x0 + 104, y0 + 50, status)
 
     # bottom: map + also
-    draw_map(d, [28, 718, 452, 908])
-    d.rounded_rectangle([460, 718, 996, 908], radius=8, fill=NAVY2)
-    d.text((472, 726), "ALSO ON SATURDAY 5 DECEMBER - 23 MORE STORIES, ALL SOURCED", font=font(SANS_B, 12), fill=(255, 214, 120))
-    for i, (num, region, head) in enumerate(ALSO):
+    draw_map(d, [28, 724, 452, 908])
+    d.rounded_rectangle([460, 724, 996, 908], radius=8, fill=NAVY2)
+    d.text((472, 732), "ALSO ON SATURDAY 5 DECEMBER - 23 MORE STORIES, ALL SOURCED", font=font(SANS_B, 12), fill=(255, 214, 120))
+    for i, (num, region, head, src) in enumerate(ALSO):
         col = 0 if i < 12 else 1
         row = i if i < 12 else i - 12
         xx = 472 + col * 262
-        yy = 746 + row * 13
+        yy = 752 + row * 13
         d.text((xx, yy), num, font=font(SANS_B, 9.5), fill=(255, 140, 140))
-        d.text((xx + 22, yy), region, font=font(SANS_B, 8.5), fill=(160, 190, 240))
-        d.text((xx + 80, yy), head, font=font(SANS, 9.5), fill=(255, 255, 255))
+        d.text((xx + 22, yy), region, font=font(SANS_B, 8), fill=(160, 190, 240))
+        d.text((xx + 76, yy), head, font=font(SANS, 9), fill=(255, 255, 255))
+        sf = font(SANS, 8)
+        d.text((xx + 254 - d.textlength(src, font=sf), yy), src, font=sf, fill=(170, 185, 220))
 
     # footer date check
     d.rounded_rectangle([28, 916, 996, 1004], radius=8, fill=(120, 30, 30))
-    text_block(d, (40, 922), "DATE CHECK - NOT 5 DEC, SO LEFT OUT: Fujian tunnel fire (4 Dec) - Sarov blast (4 Dec) - Papua toll 62 (4 Dec) - US payrolls -6k (4 Dec) - Lagarde to WEF (4 Dec) - Kim home (4 Dec) - Havana leaflets (4 Dec)",
+    text_block(d, (40, 922), "DATE CHECK - NOT 5 DEC, SO LEFT OUT: Fujian tunnel fire (4 Dec) - Sarov blast (4 Dec) - Papua toll 62 (4 Dec) - US payrolls -6k (4 Dec) - Lagarde to WEF (4 Dec) - Kim home (4 Dec) - Havana leaflets (4 Dec) - Ethiopia overhaul vote (3 Dec)",
                font(SANS_B, 11), (255, 255, 255), 940, leading=2, max_lines=2)
     text_block(d, (40, 958), "All 36 stories occurred or broke on Saturday 5 December 2026 (any time zone). CONFIRMED 2+ outlets - OFFICIAL agency/data - REPORTED one outlet - CLAIM unverified. Drawings are illustrations, not photos.",
                font(SANS, 11), (255, 220, 220), 940, leading=2, max_lines=2)
